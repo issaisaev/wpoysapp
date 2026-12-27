@@ -1,0 +1,91 @@
+.page {
+  --ice: #c6dce7;
+  --ice-line: #6c8490;
+  min-height: 100svh;
+  padding: clamp(20px, 4vw, 48px) 16px 56px;
+  background: radial-gradient(ellipse at 50% 0, rgba(109, 145, 163, .16), transparent 58%), #000;
+  color: #f5f5f5;
+}
+
+.card {
+  width: min(100%, 790px);
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid #34434c;
+  border-top: 2px solid var(--ice-line);
+  background: #000;
+}
+
+.topline, .topActions { display: flex; align-items: center; }
+.topline { justify-content: space-between; gap: 20px; font-family: "Roboto Mono", monospace; font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; color: #aaa; }
+.brandLine { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.brandMark { position: relative; display: block; width: 116px; height: 30px; overflow: hidden; }
+.brandMark img { position: absolute; top: 50%; left: -8%; width: 116%; max-width: none; height: auto; mix-blend-mode: screen; transform: translateY(-50%); }
+.topActions { gap: 16px; }
+.topActions > a:first-child { display: grid; min-width: 44px; min-height: 44px; place-items: center; color: #fff; }
+.close { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--ice-line); color: #fff; font-family: Arial, sans-serif; font-size: 1.65rem; font-weight: 300; line-height: 1; }
+.close:hover, .close:focus-visible { background: var(--ice); color: #000; }
+
+.title { max-width: 100%; margin: 20px 0 0; font-family: "Benzin", Arial, sans-serif; font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.04; letter-spacing: .025em; text-transform: uppercase; overflow-wrap: anywhere; }
+.subtitle { margin: 6px 0 24px; color: var(--ice); font-family: "Roboto Mono", monospace; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }
+.product { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; border-block: 1px solid #455965; padding-block: 14px; }
+.product > img { display: block; width: 64px; height: 64px; object-fit: cover; }
+.productCopy { min-width: 0; display: grid; gap: 8px; }
+.productCopy strong { font-size: clamp(.72rem, 1.6vw, .95rem); line-height: 1.28; letter-spacing: .04em; overflow-wrap: anywhere; }
+.productCopy span { color: #b7c8d0; font-family: "Roboto Mono", monospace; font-size: .72rem; }
+.quantity { display: flex; height: 46px; border: 1px solid var(--ice-line); }
+.quantity button, .quantity output { display: grid; width: 44px; min-width: 44px; height: 44px; place-items: center; padding: 0; color: #fff; background: transparent; border: 0; font-family: "Roboto Mono", monospace; font-size: 1rem; }
+.quantity button { cursor: pointer; }
+.quantity button:hover:not(:disabled) { background: var(--ice); color: #000; }
+.quantity button:disabled { color: #555; cursor: default; }
+.quantity output { border-inline: 1px solid var(--ice-line); font-size: .8rem; }
+
+.formGroup { padding-top: 26px; }
+.formGroup h2, .reviewGroup h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 15px; font-size: .95rem; line-height: 1.35; letter-spacing: .025em; text-transform: uppercase; }
+.formGroup h2 span { color: var(--ice); font-family: "Roboto Mono", monospace; font-size: .72rem; font-weight: 400; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.field { min-width: 0; display: grid; gap: 6px; }
+.field label { color: #c0cbd0; font-family: "Roboto Mono", monospace; font-size: .73rem; line-height: 1.35; }
+.field input { display: block; width: 100%; min-width: 0; min-height: 46px; border: 1px solid #52636c; border-radius: 0; padding: 9px 13px; outline: none; background: #060b0e; color: #fff; font-family: "Roboto Mono", monospace; font-size: 16px; appearance: none; }
+.field input:focus { border-color: var(--ice); box-shadow: inset 0 0 0 1px var(--ice); }
+.field input:hover { border-color: #9eb4be; }
+.optional { margin-top: 13px; border-bottom: 1px solid #455965; }
+.optional summary { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; color: #b6b6b6; cursor: pointer; font-family: "Roboto Mono", monospace; font-size: .72rem; line-height: 1.4; list-style: none; }
+.optional summary::-webkit-details-marker { display: none; }
+.optional summary span { color: var(--ice); font-size: 1.4rem; line-height: 1; }
+.optional[open] summary span { transform: rotate(45deg); }
+.optional .fields { padding: 4px 0 16px; }
+.hint, .note { font-family: "Roboto Mono", monospace; font-size: .72rem; line-height: 1.55; color: #999; }
+.hint { margin: 12px 0 0; }
+.note { margin: 24px 0 14px; }
+.primary { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; gap: 18px; border: 1px solid var(--ice); padding: 11px 18px; background: var(--ice); color: #050505; cursor: pointer; font-family: "Benzin", Arial, sans-serif; font-size: clamp(.7rem, 2.2vw, .9rem); line-height: 1.25; letter-spacing: .025em; text-align: left; text-transform: uppercase; }
+.primary span { flex: 0 0 auto; font-family: Arial, sans-serif; font-size: 1.5rem; font-weight: 300; }
+.primary:hover { background: transparent; color: #fff; }
+
+.review { padding-top: 26px; }
+.reviewGroup { margin-bottom: 24px; }
+.reviewGroup h2 { margin-bottom: 16px; }
+.reviewGroup p { display: flex; justify-content: space-between; gap: 20px; margin: 0; border-top: 1px solid #455965; padding: 13px 0; font-family: "Roboto Mono", monospace; font-size: .78rem; line-height: 1.45; }
+.reviewGroup p span { color: #999; }
+.reviewGroup p strong { max-width: 60%; text-align: right; font-weight: 400; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .page { padding: 0 0 44px; background: #000; }
+  .card { min-height: 100svh; border: 0; border-top: 2px solid var(--ice-line); padding: 16px 20px 36px; }
+  .title { margin-top: 18px; font-size: clamp(2.55rem, 12vw, 3.2rem); line-height: 1.05; }
+  .subtitle { margin-bottom: 20px; }
+  .fields { grid-template-columns: 1fr; gap: 14px; }
+  .formGroup { padding-top: 24px; }
+  .formGroup h2, .reviewGroup h2 { font-size: .86rem; }
+}
+
+@media (max-width: 360px) {
+  .product { grid-template-columns: 60px minmax(0, 1fr); gap: 10px 12px; }
+  .product > img { width: 60px; height: 60px; }
+  .quantity { grid-column: 2; justify-self: start; }
+  .card { padding-inline: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page { scroll-behavior: auto; }
+}

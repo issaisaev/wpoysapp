@@ -1,0 +1,110 @@
+.canvas {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 32px 24px;
+  color: #f5f5f5;
+  background: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: min(100%, 980px);
+  min-height: min(78svh, 720px);
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  isolation: isolate;
+}
+
+.innerPage,
+.cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 430px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.innerPage {
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.teaserCopy {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  width: min(78%, 360px);
+  margin: 0 0 0 11%;
+  color: #f5f5f5;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif;
+  font-size: clamp(1.15rem, 2.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-align: left;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .65s ease .35s, transform .75s cubic-bezier(.2,.7,.2,1) .35s;
+}
+
+.open .teaserCopy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cover {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #303030;
+  color: #fff;
+  background: #000;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 1.2s cubic-bezier(.65,0,.2,1), border-color .25s ease;
+}
+
+.open .cover { transform: translate(-50%, -50%) rotateY(-118deg); }
+
+.logoCrop {
+  position: relative;
+  display: block;
+  width: 96%;
+  height: 17%;
+  overflow: hidden;
+}
+
+.logoCrop img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 115%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 600px) {
+  .canvas { padding-inline: 20px; }
+  .scene { min-height: 68svh; }
+  .innerPage,
+  .cover { width: min(84vw, 360px); }
+  .teaserCopy { width: 78%; font-size: clamp(1rem, 5.2vw, 1.8rem); margin-left: 11%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: none; }
+  .teaserCopy { transition: none; }
+}
