@@ -3,7 +3,6 @@
 import Script from "next/script";
 
 type TelegramWebApp = {
-  initData: string;
   ready: () => void;
   expand: () => void;
   setHeaderColor: (color: string) => void;
@@ -13,7 +12,7 @@ type TelegramWebApp = {
 export function MiniAppBridge() {
   function prepareTelegram() {
     const telegram = (window as typeof window & { Telegram?: { WebApp?: TelegramWebApp } }).Telegram?.WebApp;
-    if (!telegram?.initData) return;
+    if (!telegram) return;
 
     telegram.setHeaderColor("#000000");
     telegram.setBackgroundColor("#000000");
