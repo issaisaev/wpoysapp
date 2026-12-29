@@ -37,8 +37,15 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .site-intro { display: none; position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--site-canvas); }
-html.intro-first-visit .site-intro { display: block; animation: site-intro-dismiss .42s ease 2.18s forwards; }
-@keyframes site-mountain-fill { to { clip-path: inset(0 0 0); } }
+html.intro-first-visit .site-intro { display: block; animation: site-intro-dismiss .35s ease 1.5s forwards; }
+/* The mark rises once from a thin ridge, as in the supplied reference. */
+@keyframes mountain-sticker-morph {
+  0% { transform: scale(.62, .018); }
+  12% { transform: scale(.68, .06); }
+  42% { transform: scale(.83, .4); }
+  72% { transform: scale(.95, .82); }
+  100% { transform: scale(1, 1); }
+}
 @keyframes site-intro-dismiss { to { opacity: 0; visibility: hidden; } }
 .skip-link { position: fixed; top: -4rem; left: 1rem; z-index: 20; background: #fff; color: #000; padding: .8rem 1rem; }
 .skip-link:focus { top: 1rem; }
@@ -137,28 +144,32 @@ body:has(.site-header) .scroll-reveal-root { padding-top: 77px; }
 .hero-stage { position: relative; min-height: max(510px, calc(100svh - 250px)); display: flex; flex-direction: column; justify-content: flex-end; overflow: clip; background: var(--site-canvas); padding-top: 30px; padding-bottom: clamp(26px, 3.5vw, 48px); }
 .hero-art { position: relative; flex: 1; min-height: 340px; width: min(100%, 1350px); margin-inline: auto; display: grid; place-items: center; }
 .mountain-layer { position: relative; z-index: auto; width: min(76%, 900px); aspect-ratio: 1000 / 420; pointer-events: none; }
-html.intro-first-visit .mountain-layer { animation: mountain-intro-layer 2.6s steps(1, end) both; }
+html.intro-first-visit .mountain-layer { animation: mountain-intro-layer 1.85s steps(1, end) both; }
 .mountain-image-clip { position: absolute; inset: 0; overflow: hidden; background: var(--site-canvas); }
+html.intro-first-visit .mountain-image-clip { transform-origin: 50% 72%; animation: mountain-sticker-morph 1.35s cubic-bezier(.22, 1, .36, 1) both; }
 .mountain-image-clip img { position: absolute; width: 130%; max-width: none; height: auto; left: -15%; top: 50%; transform: translateY(-50%); filter: grayscale(1) contrast(3); pointer-events: none; user-select: none; }
 .mountain-layer-base { opacity: .14; }
 .mountain-layer-fill { position: absolute; inset: 0; pointer-events: none; }
-html.intro-first-visit .mountain-layer-fill { clip-path: inset(100% 0 0); animation: site-mountain-fill 1.75s cubic-bezier(.5,.05,.22,1) .18s forwards; }
+html.intro-first-visit .mountain-layer-base { opacity: 0; }
 .mountain-echo-field { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
 .mountain-echo { position: absolute; display: block; aspect-ratio: 1; pointer-events: none; }
 .mountain-echo--sm { width: clamp(18px, 2.4vw, 32px); }
 .mountain-echo--md { width: clamp(22px, 3vw, 42px); }
 .mountain-echo img { position: absolute; display: block; width: 130%; max-width: none; height: 130%; left: -15%; top: -15%; opacity: .18; user-select: none; }
-html.intro-first-visit .mountain-echo img { opacity: 0; animation: mountain-echo-reveal .85s ease-out 2.38s forwards; }
+html.intro-first-visit .mountain-echo img { opacity: 0; animation: mountain-echo-reveal .85s ease-out 1.65s forwards; }
 @keyframes mountain-echo-reveal { to { opacity: .18; } }
 .hero-trait { position: absolute; z-index: 2; font-size: clamp(.58rem, .9vw, .76rem); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; white-space: nowrap; transform: translate(-50%, -100%); }
 .hero-trait-label { display: block; opacity: 1; text-shadow: 0 0 5px rgba(255,255,255,.2), 0 0 12px rgba(255,255,255,.06); transform-origin: 50% 100%; }
 html.intro-first-visit .hero-trait-label { opacity: 0; filter: blur(4px); animation: hero-trait-light .68s ease-out both; }
 .trait-strength { left: 23.5%; top: 31%; }
-.trait-strength .hero-trait-label { rotate: 0deg; animation-delay: 2.7s; }
+.trait-strength .hero-trait-label { rotate: 0deg; }
+html.intro-first-visit .trait-strength .hero-trait-label { animation-delay: 1.9s; }
 .trait-character { left: 68.6%; top: 5.7%; }
-.trait-character .hero-trait-label { rotate: 0deg; animation-delay: 3.5s; }
+.trait-character .hero-trait-label { rotate: 0deg; }
+html.intro-first-visit .trait-character .hero-trait-label { animation-delay: 2.7s; }
 .trait-discipline { left: 39.8%; right: auto; top: 18.8%; }
-.trait-discipline .hero-trait-label { rotate: 0deg; animation-delay: 4.3s; }
+.trait-discipline .hero-trait-label { rotate: 0deg; }
+html.intro-first-visit .trait-discipline .hero-trait-label { animation-delay: 3.5s; }
 .hero-bottom { position: relative; z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-top: clamp(18px, 2.4vw, 36px); }
 .hero-bottom p { max-width: 330px; margin: 0; font-size: clamp(.8rem, 1.35vw, 1.2rem); font-weight: 700; line-height: 1.25; letter-spacing: .055em; }
 .hero-cta { min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; border: 2px solid #f5f5f5; border-radius: 100px; font-size: .74rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; white-space: nowrap; }
@@ -195,6 +206,7 @@ html.intro-first-visit .hero-trait-label { opacity: 0; filter: blur(4px); animat
 }
 @media (prefers-reduced-motion: reduce) {
   html.intro-first-visit .mountain-layer { animation: none; transition: none; }
+  html.intro-first-visit .mountain-image-clip { animation: none; transform: none; }
   html.intro-first-visit .mountain-echo img { animation: none; opacity: .16; }
   html.intro-first-visit .hero-trait-label { animation: none; opacity: 1; filter: none; text-shadow: none; transform: none; }
 }
