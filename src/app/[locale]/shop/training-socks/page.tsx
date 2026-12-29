@@ -52,7 +52,7 @@ export default async function TrainingSocksPage({ params }: Props) {
             <p className={styles.price}>{trainingSocks.price.amount.toLocaleString(locale === "ru" ? "ru-RU" : "en-US")} ₽</p>
             <p className={styles.pairs}>{t.pairs}</p>
             <TelegramOrderLink className={styles.orderButton} href={trainingSocks.orderUrl}>
-              {p.order}<span aria-hidden="true">↗</span>
+              {p.order}<svg className={styles.orderArrow} aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" /></svg>
             </TelegramOrderLink>
           </div>
 
