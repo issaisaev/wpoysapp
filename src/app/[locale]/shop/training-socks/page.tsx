@@ -66,7 +66,7 @@ export default async function TrainingSocksPage({ params }: Props) {
           </section>
           <section className={styles.info} aria-labelledby="product-contents">
             <h2 id="product-contents">{p.contents}</h2>
-            <ul><li>{t.pairs}</li><li>{t.card}</li><li>{t.sticker}</li></ul>
+            <ul><li>{t.pairs}</li></ul>
           </section>
         </div>
       </div>
