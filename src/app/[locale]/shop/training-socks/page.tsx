@@ -64,10 +64,6 @@ export default async function TrainingSocksPage({ params }: Props) {
               <div><dt>{t.lycra}</dt><dd>{trainingSocks.composition[2].percent}%</dd></div>
             </dl>
           </section>
-          <section className={styles.info} aria-labelledby="product-contents">
-            <h2 id="product-contents">{p.contents}</h2>
-            <ul><li>{t.pairs}</li></ul>
-          </section>
         </div>
       </div>
     </div>
