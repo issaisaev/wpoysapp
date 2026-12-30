@@ -247,6 +247,9 @@ html.intro-first-visit .trait-discipline .hero-trait-label { animation-delay: 2.
 /* Scroll reveal: content enters as it reaches the viewport. */
 .scroll-reveal-root[data-scroll-ready="true"] [data-reveal] { opacity: 0; translate: 0 24px; transition: opacity .72s ease, translate .72s cubic-bezier(.2,.7,.2,1); }
 .scroll-reveal-root[data-scroll-ready="true"] [data-reveal].is-visible { opacity: 1; translate: 0 0; }
+/* Keep full-width dark surfaces opaque and stationary so the white home canvas cannot show through during reveal. */
+.scroll-reveal-root[data-scroll-ready="true"] .site-footer[data-reveal],
+.scroll-reveal-root[data-scroll-ready="true"] .teaser-section[data-reveal] { opacity: 1; translate: none; transition: none; }
 .scroll-reveal-root[data-scroll-ready="true"] .product-summary.is-visible { transition-delay: .12s; }
 .scroll-reveal-root[data-scroll-ready="true"] .detail-cell:nth-child(2).is-visible { transition-delay: .12s; }
 @media (prefers-reduced-motion: reduce) {
