@@ -68,9 +68,7 @@ export default async function LocalizedHome({ params }: Props) {
               <li><span>{t.polyamide}</span><strong>{trainingSocks.composition[1].percent}%</strong></li>
               <li><span>{t.lycra}</span><strong>{trainingSocks.composition[2].percent}%</strong></li>
             </ul></div>
-            <div className="detail-cell" data-reveal><h3>{t.set}</h3><ul>
-              <li>{t.pairs}</li><li>{t.card}</li><li>{t.sticker}</li>
-            </ul></div>
+            <div className="detail-cell" data-reveal><h3>{t.set}</h3><p className="set-count">{t.pairs}</p></div>
           </div>
         </section>
       </main>
